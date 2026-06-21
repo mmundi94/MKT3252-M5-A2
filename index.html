@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Marketing Ethics Review · MKT3252</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:   #FAF8F5; --white:#FFFFFF;
+  --ink:     #18181B; --ink-2:#3F3F46; --ink-3:#71717A; --ink-4:#A1A1AA;
+  --border:  #E4E0D8; --border-lt:#F0EDE8;
+  --crimson: #BE123C;
+  --gold:    #CA8A04;
+  --d-c:#B91C1C;  --d-lt:#FEF2F2;  --d-md:#FECACA;
+  --m-c:#B45309;  --m-lt:#FFFBEB;  --m-md:#FDE68A;
+  --e-c:#7C3AED;  --e-lt:#F5F3FF;  --e-md:#DDD6FE;
+  --b-c:#1D4ED8;  --b-lt:#EFF6FF;  --b-md:#BFDBFE;
+  --approve-c:#15803D; --approve-bg:#F0FDF4; --approve-bdr:#86EFAC;
+  --modify-c:#B45309;  --modify-bg:#FFFBEB;  --modify-bdr:#FDE68A;
+  --reject-c:#B91C1C;  --reject-bg:#FEF2F2;  --reject-bdr:#FECACA;
+  --r:12px; --r-sm:7px;
+  --sh:  0 1px 3px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.06);
+  --sh-lg: 0 4px 8px rgba(0,0,0,.06),0 16px 44px rgba(0,0,0,.10);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;font-size:14px;line-height:1.6}
+
+/* ── NAV ── */
+.nav{background:var(--ink);height:52px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300}
+.nav-uni{font-size:13px;font-weight:800;color:#fff;letter-spacing:.02em}
+.nav-r{display:flex;align-items:center;gap:8px}
+.nav-course{font-size:11px;color:#71717A}
+.nav-tag{font-size:11px;font-weight:700;border:1px solid #52525B;color:#A1A1AA;padding:3px 10px;border-radius:20px}
+
+/* ── HERO ── */
+.hero{background:var(--white);border-bottom:1px solid var(--border)}
+.hero-inner{max-width:980px;margin:0 auto;padding:22px 24px}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.act-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--crimson);margin-bottom:7px}
+.act-pill::before{content:'';width:20px;height:2px;background:var(--crimson)}
+.hero-title{font-size:clamp(20px,3.5vw,28px);font-weight:900;color:var(--ink);line-height:1.15;margin-bottom:5px}
+.hero-desc{font-size:13px;color:var(--ink-3);max-width:560px;line-height:1.65}
+.hero-scenario{
+  background:var(--paper);border:1.5px solid var(--border);border-left:4px solid var(--crimson);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;padding:12px 16px;margin-top:14px;
+  font-size:13px;color:var(--ink-2);line-height:1.65;max-width:660px;
+}
+.hero-scenario strong{color:var(--ink)}
+.progress-row{display:flex;align-items:center;gap:10px;flex-shrink:0;flex-wrap:wrap}
+.prog-chip{font-size:12px;font-weight:700;color:var(--ink-3);background:var(--paper);border:1.5px solid var(--border);padding:4px 12px;border-radius:20px}
+.prog-chip.done{background:var(--approve-bg);border-color:var(--approve-bdr);color:var(--approve-c)}
+
+/* ── MAIN ── */
+.main{max-width:980px;margin:0 auto;padding:22px 18px 60px;display:flex;flex-direction:column;gap:20px}
+
+/* ── TACTIC GALLERY ── */
+.gallery-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-4);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.gallery-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.tactic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.tactic-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.tactic-grid{grid-template-columns:1fr}}
+
+.tactic-card{
+  background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);
+  box-shadow:var(--sh);cursor:pointer;transition:all .2s;overflow:hidden;
+  display:flex;flex-direction:column;position:relative;
+}
+.tactic-card:hover:not(.tc-active){border-color:var(--ink);box-shadow:var(--sh-lg);transform:translateY(-2px)}
+.tactic-card:focus-visible{outline:3px solid var(--crimson);outline-offset:2px}
+.tactic-card.tc-active{border-color:var(--crimson);box-shadow:0 0 0 2px rgba(190,18,60,.15),var(--sh-lg);transform:translateY(-2px)}
+.tc-stripe{height:4px;width:100%}
+.tc-d .tc-stripe{background:var(--d-c)}
+.tc-m .tc-stripe{background:var(--m-c)}
+.tc-e .tc-stripe{background:var(--e-c)}
+.tc-b .tc-stripe{background:var(--b-c)}
+.tc-body{padding:14px 16px;flex:1}
+.tc-num{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-4);margin-bottom:5px}
+.tc-icon{font-size:22px;margin-bottom:7px;display:block;line-height:1}
+.tc-name{font-size:13px;font-weight:800;color:var(--ink);line-height:1.35;margin-bottom:5px}
+.tc-preview{font-size:11px;color:var(--ink-3);line-height:1.5}
+.tc-foot{padding:8px 16px 12px;display:flex;align-items:center;justify-content:space-between}
+.tc-risk-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px}
+.tc-d .tc-risk-tag{background:var(--d-lt);color:var(--d-c)}
+.tc-m .tc-risk-tag{background:var(--m-lt);color:var(--m-c)}
+.tc-e .tc-risk-tag{background:var(--e-lt);color:var(--e-c)}
+.tc-b .tc-risk-tag{background:var(--b-lt);color:var(--b-c)}
+.tc-done-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;display:none}
+.tc-done-approve .tc-done-badge{display:inline;background:var(--approve-bg);color:var(--approve-c)}
+.tc-done-modify  .tc-done-badge{display:inline;background:var(--modify-bg);color:var(--modify-c)}
+.tc-done-reject  .tc-done-badge{display:inline;background:var(--reject-bg);color:var(--reject-c)}
+
+/* ── REVIEW FORM ── */
+.review-form{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);box-shadow:var(--sh);overflow:hidden;display:none;animation:slideDown .3s ease}
+.review-form.show{display:block}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.rf-hdr{padding:16px 22px;border-bottom:1.5px solid var(--border);display:flex;align-items:flex-start;gap:14px;background:var(--ink)}
+.rf-num{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#71717A;margin-bottom:4px}
+.rf-name{font-size:16px;font-weight:900;color:#fff;line-height:1.25;margin-bottom:4px}
+.rf-desc{font-size:12px;color:#A1A1AA;line-height:1.55}
+.rf-icon-big{font-size:36px;flex-shrink:0;line-height:1;margin-top:2px}
+
+/* Risk categories */
+.rf-section{padding:18px 22px;border-bottom:1.5px solid var(--border-lt)}
+.rf-sec-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-4);margin-bottom:12px}
+.risk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.risk-chip{
+  border:2px solid var(--border);border-radius:var(--r-sm);
+  padding:8px 14px;cursor:pointer;transition:all .18s;
+  font-size:12px;font-weight:700;color:var(--ink-3);background:var(--white);
+  display:flex;align-items:center;gap:7px;
+}
+.risk-chip:hover:not(.rc-sel){border-color:var(--ink);color:var(--ink)}
+.risk-chip:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
+.risk-chip.rc-d.rc-sel{border-color:var(--d-c);background:var(--d-lt);color:var(--d-c)}
+.risk-chip.rc-m.rc-sel{border-color:var(--m-c);background:var(--m-lt);color:var(--m-c)}
+.risk-chip.rc-e.rc-sel{border-color:var(--e-c);background:var(--e-lt);color:var(--e-c)}
+.risk-chip.rc-b.rc-sel{border-color:var(--b-c);background:var(--b-lt);color:var(--b-c)}
+.chip-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+
+/* Ethics questions */
+.ethics-list{display:flex;flex-direction:column;gap:10px}
+.ethics-row{border:1.5px solid var(--border-lt);border-radius:var(--r-sm);overflow:hidden;transition:border-color .18s}
+.ethics-row.eq-yes{border-color:#86EFAC}
+.ethics-row.eq-no{border-color:var(--d-md)}
+.er-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px 14px;background:var(--paper)}
+.er-info{}
+.er-qnum{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-4);margin-bottom:3px}
+.er-question{font-size:13px;font-weight:600;color:var(--ink);line-height:1.4}
+.er-hint{font-size:11px;color:var(--ink-4);margin-top:2px;line-height:1.4}
+.er-btns{display:flex;gap:0;flex-shrink:0}
+.er-btn{
+  padding:7px 16px;border:1.5px solid var(--border);font-size:12px;font-weight:800;
+  cursor:pointer;transition:all .18s;font-family:inherit;background:var(--white);color:var(--ink-3);
+}
+.er-btn:first-child{border-radius:var(--r-sm) 0 0 var(--r-sm)}
+.er-btn:last-child{border-radius:0 var(--r-sm) var(--r-sm) 0;border-left:none}
+.er-btn:hover:not(.eab-active){background:var(--paper)}
+.er-btn.yes-btn.eab-active{background:#DCFCE7;border-color:#86EFAC;color:#15803D}
+.er-btn.no-btn.eab-active{background:var(--d-lt);border-color:var(--d-md);color:var(--d-c)}
+.fp-note{font-size:11px;color:var(--ink-3);padding:7px 14px;background:#FFFBF5;border-top:1px solid var(--border-lt);display:none}
+.ethics-row.eq-fp .fp-note{display:block}
+
+/* Review button */
+.rf-actions{padding:16px 22px;background:var(--paper);border-top:1.5px solid var(--border-lt);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn-review{padding:12px 28px;background:var(--crimson);color:#fff;font-size:14px;font-weight:800;border:none;border-radius:var(--r-sm);cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-review:hover{background:#9F1239;box-shadow:0 4px 14px rgba(190,18,60,.3);transform:translateY(-1px)}
+.btn-reset-form{padding:12px 20px;background:var(--paper);color:var(--ink-3);border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-reset-form:hover{background:var(--border)}
+.rf-note{font-size:11px;color:var(--ink-4);line-height:1.5;flex:1;min-width:180px}
+
+/* ── VERDICT ── */
+.verdict-card{background:var(--white);border-radius:var(--r);border:2px solid;box-shadow:var(--sh-lg);overflow:hidden;display:none;animation:fadeUp .35s ease}
+.verdict-card.show{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.verdict-card.vc-approve{border-color:var(--approve-bdr)}
+.verdict-card.vc-modify{border-color:var(--modify-bdr)}
+.verdict-card.vc-reject{border-color:var(--reject-bdr)}
+
+.verd-banner{display:flex;align-items:center;gap:20px;padding:22px 26px}
+.vc-approve .verd-banner{background:var(--approve-bg)}
+.vc-modify  .verd-banner{background:var(--modify-bg)}
+.vc-reject  .verd-banner{background:var(--reject-bg)}
+.vb-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.vc-approve .vb-icon{background:#DCFCE7}
+.vc-modify  .vb-icon{background:var(--m-md)}
+.vc-reject  .vb-icon{background:var(--d-md)}
+.vb-text{}
+.vb-overline{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:4px}
+.vc-approve .vb-overline{color:var(--approve-c)}
+.vc-modify  .vb-overline{color:var(--modify-c)}
+.vc-reject  .vb-overline{color:var(--reject-c)}
+.vb-verdict{font-size:22px;font-weight:900;color:var(--ink);line-height:1.1}
+
+/* Score row */
+.score-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1.5px solid var(--border-lt)}
+@media(max-width:520px){.score-row{grid-template-columns:1fr}}
+.sr-cell{padding:14px 20px;border-right:1px solid var(--border-lt)}
+.sr-cell:last-child{border-right:none}
+.sr-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-4);margin-bottom:5px}
+.sr-val{font-size:22px;font-weight:900;color:var(--ink);margin-bottom:2px;line-height:1}
+.sr-note{font-size:11px;color:var(--ink-4)}
+
+/* Gauge strip */
+.gauge-strip{padding:14px 22px;border-bottom:1.5px solid var(--border-lt)}
+.gs-bar{height:10px;border-radius:5px;overflow:hidden;display:flex;margin-bottom:4px}
+.gs-low{background:#16A34A;flex:30}
+.gs-mod{background:#B45309;flex:30;margin:0 2px}
+.gs-hi{background:#B91C1C;flex:40}
+.gs-track{height:12px;border-radius:6px;background:var(--border-lt);overflow:hidden;margin-top:4px}
+.gs-fill{height:100%;border-radius:6px;transition:width .5s ease,background .5s}
+.gs-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-4);margin-top:3px}
+
+/* Risk flags */
+.risk-flags{padding:14px 22px;border-bottom:1.5px solid var(--border-lt);display:flex;gap:7px;flex-wrap:wrap}
+.rf-tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.rft-d{background:var(--d-lt);color:var(--d-c);border:1px solid var(--d-md)}
+.rft-m{background:var(--m-lt);color:var(--m-c);border:1px solid var(--m-md)}
+.rft-e{background:var(--e-lt);color:var(--e-c);border:1px solid var(--e-md)}
+.rft-b{background:var(--b-lt);color:var(--b-c);border:1px solid var(--b-md)}
+
+/* Improvement suggestions */
+.improv-section{padding:18px 22px;border-bottom:1.5px solid var(--border-lt)}
+.improv-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-4);margin-bottom:12px}
+.improv-list{display:flex;flex-direction:column;gap:9px}
+.improv-item{display:flex;align-items:flex-start;gap:12px;padding:11px 14px;border-radius:var(--r-sm);border:1.5px solid var(--border-lt)}
+.ii-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.ii-text{font-size:13px;color:var(--ink-2);line-height:1.65}
+.ii-text strong{color:var(--ink)}
+.ii-deception{background:var(--d-lt);border-color:var(--d-md)}
+.ii-manipulation{background:var(--m-lt);border-color:var(--m-md)}
+.ii-exploitation{background:var(--e-lt);border-color:var(--e-md)}
+.ii-bias{background:var(--b-lt);border-color:var(--b-md)}
+.ii-transparency{background:#FFF7ED;border-color:#FED7AA}
+.ii-consent{background:#EFF6FF;border-color:#BFDBFE}
+.ii-info{background:var(--paper);border-color:var(--border)}
+
+/* Actions */
+.verd-actions{padding:14px 22px;background:var(--paper);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn-next-tactic{padding:11px 22px;background:var(--ink);color:#fff;font-size:13px;font-weight:800;border:none;border-radius:var(--r-sm);cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-next-tactic:hover{background:var(--ink-2)}
+.btn-copy-v{padding:11px 20px;background:var(--paper);color:var(--ink-3);border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-copy-v:hover{background:var(--border)}
+.btn-reset-all{padding:11px 18px;background:var(--paper);color:var(--ink-4);border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-reset-all:hover{background:var(--border);color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" role="banner">
+  <span class="nav-uni">Nexford University</span>
+  <div class="nav-r">
+    <span class="nav-course">MKT3252 · Module 5</span>
+    <span class="nav-tag">Section 3</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <div class="act-pill">Practice Activity</div>
+        <div class="hero-title">Marketing Ethics Review</div>
+        <div class="hero-desc">Act as an ethics reviewer for a marketing team. Select each proposed tactic, classify its ethical risk, apply the five ethics principles, and generate a decision recommendation.</div>
+        <div class="hero-scenario"><strong>Scenario:</strong> A marketing team is preparing a digital campaign to increase sign-ups for a subscription service. Several proposed tactics may improve conversion rates, but leadership wants an ethical review before launch. Review each tactic below.</div>
+      </div>
+      <div class="progress-row" id="progress-row" aria-label="Review progress"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TACTIC GALLERY -->
+  <div>
+    <div class="gallery-label">Select a tactic to review</div>
+    <div class="tactic-grid" id="tactic-grid" role="list"></div>
+  </div>
+
+  <!-- REVIEW FORM -->
+  <div class="review-form" id="review-form" aria-label="Tactic ethics review form">
+    <div class="rf-hdr">
+      <div class="rf-icon-big" id="rf-icon" aria-hidden="true"></div>
+      <div>
+        <div class="rf-num" id="rf-num"></div>
+        <div class="rf-name" id="rf-name"></div>
+        <div class="rf-desc" id="rf-desc"></div>
+      </div>
+    </div>
+
+    <!-- Risk Categories -->
+    <div class="rf-section">
+      <div class="rf-sec-label">Step 1 — Ethical risk classification &nbsp;<span style="font-weight:400;color:var(--ink-4);text-transform:none;letter-spacing:0">Select all that apply</span></div>
+      <div class="risk-chips" id="risk-chips" role="group" aria-label="Risk categories"></div>
+    </div>
+
+    <!-- Ethics Questions -->
+    <div class="rf-section" style="border-bottom:none">
+      <div class="rf-sec-label">Step 2 — Ethics principle check &nbsp;<span style="font-weight:400;color:var(--ink-4);text-transform:none;letter-spacing:0">Answer Yes or No for each principle</span></div>
+      <div class="ethics-list" id="ethics-list"></div>
+    </div>
+
+    <div class="rf-actions">
+      <button class="btn-review" id="btn-review">Review Tactic →</button>
+      <button class="btn-reset-form" id="btn-reset-form">Clear selections</button>
+      <div class="rf-note">Answer all questions and select at least one risk category to generate a complete recommendation.</div>
+    </div>
+  </div>
+
+  <!-- VERDICT -->
+  <div class="verdict-card" id="verdict-card" aria-live="polite"></div>
+
+</div><!-- /main -->
+
+<script>
+// ─────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────
+const TACTICS = [
+  {
+    id:1, cls:'tc-m', icon:'⏱️',
+    name:'Countdown timer that resets per visitor',
+    preview:'A timer creates urgency on the offer page but resets for every new visitor — the deadline is not real.',
+    desc:'A countdown timer appears on the offer page to create urgency. However, the timer resets every time a new visitor loads the page. The deadline it shows is not genuine.',
+    riskHint:'Manipulation',
+    tipRisk:['manipulation']
+  },
+  {
+    id:2, cls:'tc-m', icon:'☑️',
+    name:'Pre-selected personalised tracking checkbox',
+    preview:'A sign-up form includes a tracking consent checkbox that is already ticked when the page loads.',
+    desc:'The sign-up form includes a checkbox for personalised tracking that is pre-ticked when the page loads. Customers must actively untick it to opt out — they may not notice it at all.',
+    riskHint:'Manipulation',
+    tipRisk:['manipulation']
+  },
+  {
+    id:3, cls:'tc-d', icon:'📱',
+    name:'Influencer post without sponsorship disclosure',
+    preview:'A paid influencer promotes the service on social media without disclosing that the post is sponsored content.',
+    desc:'The brand pays an influencer to post about the subscription service on social media. The post does not clearly state that it is paid content or a sponsored partnership.',
+    riskHint:'Deception',
+    tipRisk:['deception']
+  },
+  {
+    id:4, cls:'tc-b', icon:'🤖',
+    name:'AI targeting that excludes some customer groups',
+    preview:'An AI model identifies high-value customers for a premium offer, but some demographic groups are systematically excluded.',
+    desc:'An AI targeting model identifies high-value customer segments and shows them an exclusive premium offer. Analysis reveals that some demographic groups are systematically excluded from seeing or receiving the offer.',
+    riskHint:'Bias and unequal treatment',
+    tipRisk:['bias']
+  },
+  {
+    id:5, cls:'tc-e', icon:'💸',
+    name:'Fear-based ad with unrealistic savings claims',
+    preview:'An ad targets financially stressed customers with fear-based language and savings claims based on unlikely scenarios.',
+    desc:'A digital ad is shown to people identified as financially stressed. The ad uses fear-based language about financial hardship and claims savings figures based on unrealistic comparisons and unlikely usage scenarios.',
+    riskHint:'Exploitation',
+    tipRisk:['exploitation','deception']
+  }
+];
+
+const RISK_CHIPS = [
+  {key:'deception',   cls:'rc-d', dot:'var(--d-c)', label:'Deception'},
+  {key:'manipulation',cls:'rc-m', dot:'var(--m-c)', label:'Manipulation'},
+  {key:'exploitation',cls:'rc-e', dot:'var(--e-c)', label:'Exploitation'},
+  {key:'bias',        cls:'rc-b', dot:'var(--b-c)', label:'Bias and unequal treatment'}
+];
+
+const QUESTIONS = [
+  {id:'q1', label:'Consent and customer choice',      q:'Does the tactic support meaningful customer choice?',              hint:''},
+  {id:'q2', label:'Transparency',                     q:'Is the tactic transparent about what is happening?',              hint:''},
+  {id:'q3', label:'Fairness',                         q:'Does the tactic avoid unfair pressure or unequal treatment?',      hint:''},
+  {id:'q4', label:'Informed decisions',               q:'Would customers likely understand the decision they are making?',  hint:''},
+  {id:'q5', label:'Front-page test',                  q:'Would the team be comfortable if this tactic were publicly reported in the media?', hint:'Ask: if a journalist described this tactic accurately, would the brand be comfortable with that coverage?', fp:true}
+];
+
+// ─────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────
+let state = {
+  tacticId: null,
+  risks: new Set(),
+  answers: {q1:null,q2:null,q3:null,q4:null,q5:null}
+};
+const reviewed = {}; // tacticId → verdict
+
+// ─────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  buildGallery();
+  buildRiskChips();
+  buildQuestions();
+  updateProgress();
+  document.getElementById('btn-review').addEventListener('click', reviewTactic);
+  document.getElementById('btn-reset-form').addEventListener('click', clearForm);
+});
+
+// ─────────────────────────────────────────
+// GALLERY
+// ─────────────────────────────────────────
+function buildGallery() {
+  const grid = document.getElementById('tactic-grid');
+  TACTICS.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'tactic-card '+t.cls;
+    card.id = 'tc-'+t.id;
+    card.setAttribute('role','listitem');
+    card.setAttribute('tabindex','0');
+    card.setAttribute('aria-label','Select tactic: '+t.name);
+    card.innerHTML = `
+      <div class="tc-stripe"></div>
+      <div class="tc-body">
+        <div class="tc-num">Tactic ${t.id}</div>
+        <span class="tc-icon">${t.icon}</span>
+        <div class="tc-name">${t.name}</div>
+        <div class="tc-preview">${t.preview}</div>
+      </div>
+      <div class="tc-foot">
+        <span class="tc-risk-tag">${t.riskHint}</span>
+        <span class="tc-done-badge" id="badge-${t.id}"></span>
+      </div>`;
+    card.addEventListener('click', () => selectTactic(t.id));
+    card.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){e.preventDefault();selectTactic(t.id);} });
+    grid.appendChild(card);
+  });
+}
+
+function selectTactic(id) {
+  state.tacticId = id;
+  state.risks.clear();
+  state.answers = {q1:null,q2:null,q3:null,q4:null,q5:null};
+
+  // Update gallery active state
+  document.querySelectorAll('.tactic-card').forEach(c => c.classList.remove('tc-active'));
+  document.getElementById('tc-'+id).classList.add('tc-active');
+
+  // Load tactic info into form
+  const t = TACTICS.find(x=>x.id===id);
+  document.getElementById('rf-icon').textContent = t.icon;
+  document.getElementById('rf-num').textContent = 'Tactic '+t.id+' of '+TACTICS.length;
+  document.getElementById('rf-name').textContent = t.name;
+  document.getElementById('rf-desc').textContent = t.desc;
+
+  // Reset chips + questions
+  document.querySelectorAll('.risk-chip').forEach(c=>c.classList.remove('rc-sel'));
+  document.querySelectorAll('.ethics-row').forEach(r=>{r.className='ethics-row';});
+  document.querySelectorAll('.er-btn').forEach(b=>b.classList.remove('eab-active'));
+
+  // Show form + hide verdict
+  document.getElementById('review-form').classList.add('show');
+  document.getElementById('verdict-card').className='verdict-card';
+  document.getElementById('verdict-card').innerHTML='';
+
+  document.getElementById('review-form').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ─────────────────────────────────────────
+// RISK CHIPS
+// ─────────────────────────────────────────
+function buildRiskChips() {
+  const wrap = document.getElementById('risk-chips');
+  RISK_CHIPS.forEach(r => {
+    const chip = document.createElement('div');
+    chip.className = 'risk-chip '+r.cls;
+    chip.id = 'chip-'+r.key;
+    chip.setAttribute('role','checkbox');
+    chip.setAttribute('aria-checked','false');
+    chip.setAttribute('tabindex','0');
+    chip.setAttribute('aria-label',r.label+' risk category');
+    chip.innerHTML = `<span class="chip-dot" style="background:${r.dot}" aria-hidden="true"></span>${r.label}`;
+    chip.addEventListener('click', () => toggleRisk(r.key, chip));
+    chip.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleRisk(r.key,chip);} });
+    wrap.appendChild(chip);
+  });
+}
+
+function toggleRisk(key, chip) {
+  if(state.risks.has(key)){
+    state.risks.delete(key);
+    chip.classList.remove('rc-sel');
+    chip.setAttribute('aria-checked','false');
+  } else {
+    state.risks.add(key);
+    chip.classList.add('rc-sel');
+    chip.setAttribute('aria-checked','true');
+  }
+}
+
+// ─────────────────────────────────────────
+// ETHICS QUESTIONS
+// ─────────────────────────────────────────
+function buildQuestions() {
+  const list = document.getElementById('ethics-list');
+  QUESTIONS.forEach(q => {
+    const row = document.createElement('div');
+    row.className = 'ethics-row'+(q.fp?' eq-fp':'');
+    row.id = 'erow-'+q.id;
+    row.innerHTML = `
+      <div class="er-top">
+        <div class="er-info">
+          <div class="er-qnum">${q.label}</div>
+          <div class="er-question">${q.q}</div>
+          ${q.hint?`<div class="er-hint">${q.hint}</div>`:''}
+        </div>
+        <div class="er-btns">
+          <button class="er-btn yes-btn" data-q="${q.id}" data-val="yes" aria-label="Yes for ${q.label}">Yes</button>
+          <button class="er-btn no-btn"  data-q="${q.id}" data-val="no"  aria-label="No for ${q.label}">No</button>
+        </div>
+      </div>
+      ${q.fp?`<div class="fp-note">The front-page test asks: if a journalist reported this tactic in a news article, would the organisation be comfortable with that coverage? A "No" here signals reputational risk even if the tactic is technically legal.</div>`:``}`;
+    row.querySelectorAll('.er-btn').forEach(btn => {
+      btn.addEventListener('click', () => setAnswer(q.id, btn.dataset.val, row, btn));
+    });
+    list.appendChild(row);
+  });
+}
+
+function setAnswer(qid, val, row, btn) {
+  state.answers[qid] = val;
+  row.querySelectorAll('.er-btn').forEach(b=>b.classList.remove('eab-active'));
+  btn.classList.add('eab-active');
+  row.className = 'ethics-row eq-'+val+(qid==='q5'?' eq-fp':'');
+}
+
+// ─────────────────────────────────────────
+// CLEAR FORM
+// ─────────────────────────────────────────
+function clearForm() {
+  state.risks.clear();
+  state.answers = {q1:null,q2:null,q3:null,q4:null,q5:null};
+  document.querySelectorAll('.risk-chip').forEach(c=>{c.classList.remove('rc-sel');c.setAttribute('aria-checked','false');});
+  document.querySelectorAll('.ethics-row').forEach(r=>r.className='ethics-row'+(r.id==='erow-q5'?' eq-fp':''));
+  document.querySelectorAll('.er-btn').forEach(b=>b.classList.remove('eab-active'));
+  document.getElementById('verdict-card').className='verdict-card';
+  document.getElementById('verdict-card').innerHTML='';
+}
+
+// ─────────────────────────────────────────
+// REVIEW TACTIC
+// ─────────────────────────────────────────
+function reviewTactic() {
+  if(!state.tacticId) return;
+
+  // Score
+  let score = 0;
+  score += state.risks.size * 12;
+  if(state.answers.q1==='no') score += 12;
+  if(state.answers.q2==='no') score += 12;
+  if(state.answers.q3==='no') score += 10;
+  if(state.answers.q4==='no') score += 9;
+  if(state.answers.q5==='no') score += 9;
+  score = Math.min(100, score);
+
+  const level = score<=30?'low':score<=60?'mod':'hi';
+  const verdict = level==='low'?'vc-approve':level==='mod'?'vc-modify':'vc-reject';
+  const decision = level==='low'?'Approve with standard review':level==='mod'?'Modify before launch':'Reject or redesign before launch';
+  const icon = level==='low'?'✅':level==='mod'?'⚠️':'🚫';
+  const overline = level==='low'?'Ethics Review — Low Risk':level==='mod'?'Ethics Review — Moderate Risk':'Ethics Review — High Risk';
+  const levelLabel = level==='low'?'Low':level==='mod'?'Moderate':'High';
+  const fillColor = level==='low'?'var(--approve-c)':level==='mod'?'var(--modify-c)':'var(--reject-c)';
+
+  // Risk flags HTML
+  const flagsHtml = Array.from(state.risks).map(r => {
+    const rc = RISK_CHIPS.find(x=>x.key===r);
+    return `<span class="rf-tag rft-${r[0]}">${rc.label}</span>`;
+  }).join('');
+
+  // Improvement suggestions
+  const imps = [];
+  if(state.risks.has('deception'))
+    imps.push({cls:'ii-deception',icon:'🔍',text:'<strong>Deception risk:</strong> Make all claims accurate, complete, and clearly disclosed. Remove exaggerated language, misleading comparisons, or any information that could create a false impression. Fake reviews and undisclosed sponsorships must be corrected before launch.'});
+  if(state.risks.has('manipulation'))
+    imps.push({cls:'ii-manipulation',icon:'🛑',text:'<strong>Manipulation risk:</strong> Remove pressure tactics such as countdown timers that are not real, pre-selected consent boxes, and artificial urgency. Replace them with clear, voluntary choices that customers can easily understand and act on without confusion or pressure.'});
+  if(state.risks.has('exploitation'))
+    imps.push({cls:'ii-exploitation',icon:'🧭',text:'<strong>Exploitation risk:</strong> Avoid targeting vulnerable audiences — including people in financial stress — with fear-based messages or unrealistic promises. Use factual, supportive messaging that respects the audience\'s situation rather than using it as a lever for conversion.'});
+  if(state.risks.has('bias'))
+    imps.push({cls:'ii-bias',icon:'⚖️',text:'<strong>Bias and unequal treatment risk:</strong> Review the AI targeting logic to identify whether any demographic groups are being systematically excluded or disadvantaged. All eligible customers should have fair and equal access to offers. Test the model for unintentional bias before launch.'});
+  if(state.answers.q2==='no')
+    imps.push({cls:'ii-transparency',icon:'📢',text:'<strong>Transparency issue:</strong> Clearly disclose all relevant information to customers — including sponsorship relationships, how their data is used, how recommendations or personalised offers are generated, and any conditions attached to an offer.'});
+  if(state.answers.q1==='no')
+    imps.push({cls:'ii-consent',icon:'✋',text:'<strong>Consent issue:</strong> Replace confusing, hidden, or pre-selected consent options with clear, explicit opt-in choices. Customers should be able to understand what they are agreeing to without having to search for the option or avoid a default selection.'});
+  if(imps.length===0)
+    imps.push({cls:'ii-info',icon:'✅',text:'No specific risk categories were flagged based on your selections. Ensure standard transparency, consent, and fairness checks are completed before launch as part of the normal review process.'});
+
+  const impsHtml = imps.map(i=>`<div class="improv-item ${i.cls}"><div class="ii-icon">${i.icon}</div><div class="ii-text">${i.text}</div></div>`).join('');
+
+  // Principles met count
+  const met = Object.values(state.answers).filter(v=>v==='yes').length;
+  const total = Object.values(state.answers).filter(v=>v!==null).length;
+
+  const t = TACTICS.find(x=>x.id===state.tacticId);
+  const card = document.getElementById('verdict-card');
+  card.className = 'verdict-card show '+verdict;
+  card.innerHTML = `
+    <div class="verd-banner">
+      <div class="vb-icon">${icon}</div>
+      <div class="vb-text">
+        <div class="vb-overline">${overline}</div>
+        <div class="vb-verdict">${decision}</div>
+      </div>
+    </div>
+
+    <div class="gauge-strip">
+      <div class="gs-bar" aria-hidden="true">
+        <div class="gs-low" title="Low risk"></div>
+        <div class="gs-mod" title="Moderate risk"></div>
+        <div class="gs-hi"  title="High risk"></div>
+      </div>
+      <div class="gs-track" aria-label="Risk score bar">
+        <div class="gs-fill" style="width:${score}%;background:${fillColor}"></div>
+      </div>
+      <div class="gs-labels"><span>0</span><span>Low</span><span>Moderate</span><span>High</span><span>100</span></div>
+    </div>
+
+    <div class="score-row">
+      <div class="sr-cell">
+        <div class="sr-label">Risk score</div>
+        <div class="sr-val" style="color:${fillColor}">${score}<span style="font-size:14px;font-weight:400;color:var(--ink-4)">/100</span></div>
+        <div class="sr-note">${levelLabel} risk level</div>
+      </div>
+      <div class="sr-cell">
+        <div class="sr-label">Risk categories flagged</div>
+        <div class="sr-val">${state.risks.size}</div>
+        <div class="sr-note">of 4 categories</div>
+      </div>
+      <div class="sr-cell">
+        <div class="sr-label">Principles met</div>
+        <div class="sr-val">${met}<span style="font-size:14px;font-weight:400;color:var(--ink-4)">${total>0?'/'+total:''}</span></div>
+        <div class="sr-note">of ${total} answered</div>
+      </div>
+    </div>
+
+    ${flagsHtml?`<div class="risk-flags">${flagsHtml}</div>`:''}
+
+    <div class="improv-section">
+      <div class="improv-title">Recommended improvements</div>
+      <div class="improv-list">${impsHtml}</div>
+    </div>
+
+    <div class="verd-actions">
+      <button class="btn-next-tactic" id="btn-next-t">Review next tactic →</button>
+      <button class="btn-copy-v" id="btn-copy-v">Copy results</button>
+      <button class="btn-reset-all" id="btn-reset-all">Reset all</button>
+    </div>`;
+
+  // Save reviewed state
+  reviewed[state.tacticId] = verdict;
+  const doneCard = document.getElementById('tc-'+state.tacticId);
+  if(doneCard){
+    doneCard.className = 'tactic-card '+t.cls+' tc-done-'+level+' tc-active';
+    const badge = document.getElementById('badge-'+state.tacticId);
+    if(badge){
+      badge.textContent = level==='low'?'Approved':level==='mod'?'Modify':'Reject';
+    }
+  }
+  updateProgress();
+
+  document.getElementById('btn-next-t').addEventListener('click', goNextTactic);
+  document.getElementById('btn-copy-v').addEventListener('click', () => copyVerdictResults(score, level, decision, t, imps));
+  document.getElementById('btn-reset-all').addEventListener('click', resetAll);
+
+  card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ─────────────────────────────────────────
+// NEXT TACTIC
+// ─────────────────────────────────────────
+function goNextTactic() {
+  const cur = state.tacticId;
+  const next = TACTICS.find(t => t.id > cur && !reviewed[t.id]);
+  if(next){
+    selectTactic(next.id);
+  } else {
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+// ─────────────────────────────────────────
+// PROGRESS
+// ─────────────────────────────────────────
+function updateProgress() {
+  const row = document.getElementById('progress-row');
+  row.innerHTML = TACTICS.map(t => {
+    const v = reviewed[t.id];
+    const level = v==='vc-approve'?'approve':v==='vc-modify'?'modify':v==='vc-reject'?'reject':'';
+    const label = v==='vc-approve'?'✓ Tactic '+t.id:v==='vc-modify'?'△ Tactic '+t.id:v==='vc-reject'?'✕ Tactic '+t.id:'Tactic '+t.id;
+    return `<span class="prog-chip ${level?'done':''}" title="${t.name}">${label}</span>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────
+// COPY
+// ─────────────────────────────────────────
+function copyVerdictResults(score, level, decision, tactic, imps) {
+  const levelLabel = level==='low'?'Low':level==='mod'?'Moderate':'High';
+  const risks = Array.from(state.risks).map(r=>RISK_CHIPS.find(x=>x.key===r).label).join(', ')||'None selected';
+  const answers = Object.entries(state.answers).map(([k,v])=>{
+    const q = QUESTIONS.find(x=>x.id===k);
+    return `  ${q.label}: ${v||'Not answered'}`;
+  }).join('\n');
+  const improvTexts = imps.map((i,idx)=>`${idx+1}. ${i.text.replace(/<[^>]+>/g,'').trim()}`).join('\n');
+  const text = [
+    'MARKETING ETHICS REVIEW — MKT3252',
+    '─'.repeat(46),
+    `Tactic: ${tactic.name}`,
+    `Risk Score: ${score} / 100`,
+    `Risk Level: ${levelLabel}`,
+    `Decision: ${decision}`,
+    `Risk Categories Flagged: ${risks}`,
+    '─'.repeat(46),
+    'Ethics Principle Check:',
+    answers,
+    '─'.repeat(46),
+    'Recommended Improvements:',
+    improvTexts,
+    '─'.repeat(46),
+    'Generated with MKT3252 Marketing Ethics Review · Nexford University'
+  ].join('\n');
+  const btn = document.getElementById('btn-copy-v');
+  const ok = () => { btn.textContent='Copied ✓'; setTimeout(()=>btn.textContent='Copy results',2500); };
+  if(navigator.clipboard?.writeText){ navigator.clipboard.writeText(text).then(ok).catch(()=>fbCopy(text,ok)); }
+  else fbCopy(text,ok);
+}
+function fbCopy(text,cb){
+  const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy');cb();}catch(e){}
+  document.body.removeChild(ta);
+}
+
+// ─────────────────────────────────────────
+// RESET ALL
+// ─────────────────────────────────────────
+function resetAll() {
+  state={tacticId:null,risks:new Set(),answers:{q1:null,q2:null,q3:null,q4:null,q5:null}};
+  Object.keys(reviewed).forEach(k=>delete reviewed[k]);
+  document.querySelectorAll('.tactic-card').forEach(c=>{
+    const t=TACTICS.find(x=>x.id===parseInt(c.id.replace('tc-','')));
+    if(t)c.className='tactic-card '+t.cls;
+  });
+  document.querySelectorAll('.tc-done-badge').forEach(b=>{b.textContent='';});
+  document.getElementById('review-form').classList.remove('show');
+  document.getElementById('verdict-card').className='verdict-card';
+  document.getElementById('verdict-card').innerHTML='';
+  document.querySelectorAll('.risk-chip').forEach(c=>{c.classList.remove('rc-sel');c.setAttribute('aria-checked','false');});
+  document.querySelectorAll('.ethics-row').forEach(r=>r.className='ethics-row'+(r.id==='erow-q5'?' eq-fp':''));
+  document.querySelectorAll('.er-btn').forEach(b=>b.classList.remove('eab-active'));
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
